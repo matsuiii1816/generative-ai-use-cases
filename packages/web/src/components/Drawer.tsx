@@ -123,7 +123,7 @@ const Drawer: React.FC<Props> = (props) => {
         <ExpandableMenu title={t('chat.history')} className="mx-3 my-2 text-xs">
           <div className="relative mb-2 ml-2 mr-1 w-full pl-1.5 pr-7 pt-1">
             <input
-              className="bg-aws-squid-ink h-7 w-full rounded-full border border-white pl-8 text-sm text-white focus:border-white focus:ring-0"
+              className="bg-aws-squid-ink dark:bg-gray-800 h-7 w-full rounded-full border border-white dark:border-gray-600 pl-8 text-sm text-white focus:border-white dark:focus:border-gray-500 focus:ring-0"
               type="text"
               value={searchQuery}
               placeholder={t('chat.search_by_title')}
@@ -131,7 +131,7 @@ const Drawer: React.FC<Props> = (props) => {
                 setSearchQuery(event.target.value ?? '');
               }}
             />
-            <PiMagnifyingGlass className="bg-aws-squid-ink absolute left-1.5 top-1 size-7 rounded-l-full border border-white p-1.5" />
+            <PiMagnifyingGlass className="bg-aws-squid-ink dark:bg-gray-800 absolute left-1.5 top-1 size-7 rounded-l-full border border-white dark:border-gray-600 p-1.5" />
           </div>
           <div className="scrollbar-thin scrollbar-thumb-white ml-2 mr-1 h-full overflow-y-auto">
             <ChatList className="mr-1" searchWords={searchWords} />

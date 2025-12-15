@@ -155,7 +155,7 @@ const ChatMessage: React.FC<Props> = (props) => {
     <div
       className={`flex justify-center ${
         chatContent?.role === 'assistant' || chatContent?.role === 'system'
-          ? 'bg-gray-100/70'
+          ? 'bg-gray-100/70 dark:bg-gray-800/50'
           : ''
       }`}>
       <div

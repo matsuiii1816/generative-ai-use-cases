@@ -3,6 +3,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import AuthWithUserpool from './components/AuthWithUserpool';
 import AuthWithSAML from './components/AuthWithSAML';
+import ThemeProvider from './components/ThemeProvider';
 import './index.css';
 import {
   RouterProvider,
@@ -317,10 +318,12 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     {/* eslint-disable-next-line @shopify/jsx-no-hardcoded-content */}
     <React.Suspense fallback={<div>Loading...</div>}>
-      <Authenticator.Provider>
-        <RouterProvider router={router} />
-        <Toaster />
-      </Authenticator.Provider>
+      <ThemeProvider>
+        <Authenticator.Provider>
+          <RouterProvider router={router} />
+          <Toaster />
+        </Authenticator.Provider>
+      </ThemeProvider>
     </React.Suspense>
   </React.StrictMode>
 );
