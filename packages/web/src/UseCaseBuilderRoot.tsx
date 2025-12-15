@@ -58,9 +58,9 @@ const UseCaseBuilderRoot: React.FC = () => {
   }, [items, pageTitle, pathname]);
 
   return (
-    <div className="screen:w-screen screen:h-screen overflow-x-hidden overflow-y-scroll">
+    <div className="screen:w-screen screen:h-screen overflow-x-hidden overflow-y-scroll bg-background">
       <main className="flex-1">
-        <header className="bg-aws-squid-ink visible flex h-12 w-full items-center justify-between text-lg text-white lg:invisible lg:h-0 print:hidden">
+        <header className="bg-aws-squid-ink dark:bg-gray-900 visible flex h-12 w-full items-center justify-between text-lg text-white lg:invisible lg:h-0 print:hidden">
           <div className="flex w-10 items-center justify-start">
             <button
               className="focus:ring-aws-sky mr-2 rounded-full  p-2 hover:opacity-50 focus:outline-none focus:ring-1"
@@ -96,7 +96,7 @@ const UseCaseBuilderRoot: React.FC = () => {
             <PiX />
           </ButtonIcon>
         </div>
-        <div className="text-aws-font-color lg:ml-64">
+        <div className="text-aws-font-color dark:text-foreground lg:ml-64">
           {/* Show when inter-use case connection is enabled */}
           {isShow && <PopupInterUseCasesDemo />}
           <Outlet />

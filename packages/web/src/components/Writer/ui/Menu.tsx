@@ -1,26 +1,26 @@
 import { PiCheck, PiList, PiMonitor, PiMoon, PiSunDim } from 'react-icons/pi';
 import { Button } from './Button';
 import { Popover, PopoverContent, PopoverTrigger } from './Popover';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import useTheme, { Theme } from '../../../hooks/useTheme';
 
 export default function Menu() {
   const { t } = useTranslation();
-  const [currentTheme, setTheme] = useState('Light');
+  const { theme, setTheme } = useTheme();
 
-  const appearances = [
+  const appearances: { theme: Theme; label: string; icon: JSX.Element }[] = [
     {
-      theme: 'System',
+      theme: 'system',
       label: t('writer.system'),
       icon: <PiMonitor className="h-4 w-4" />,
     },
     {
-      theme: 'Light',
+      theme: 'light',
       label: t('writer.light'),
       icon: <PiSunDim className="h-4 w-4" />,
     },
     {
-      theme: 'Dark',
+      theme: 'dark',
       label: t('writer.dark'),
       icon: <PiMoon className="h-4 w-4" />,
     },
@@ -37,21 +37,19 @@ export default function Menu() {
         <p className="text-muted-foreground p-2 text-xs font-medium">
           {t('writer.appearance')}
         </p>
-        {appearances.map(({ theme, label, icon }) => (
+        {appearances.map(({ theme: themeOption, label, icon }) => (
           <Button
             variant="ghost"
-            key={theme}
+            key={themeOption}
             className="flex w-full items-center justify-between rounded px-2 py-1.5 text-sm"
             onClick={() => {
-              setTheme(theme.toLowerCase());
+              setTheme(themeOption);
             }}>
             <div className="flex items-center space-x-2">
               <div className="rounded-sm border p-1">{icon}</div>
               <span>{label}</span>
             </div>
-            {currentTheme === theme.toLowerCase() && (
-              <PiCheck className="h-4 w-4" />
-            )}
+            {theme === themeOption && <PiCheck className="h-4 w-4" />}
           </Button>
         ))}
       </PopoverContent>

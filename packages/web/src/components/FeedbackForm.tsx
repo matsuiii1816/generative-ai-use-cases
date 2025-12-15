@@ -38,7 +38,7 @@ const FeedbackForm: React.FC<Props> = ({ onSubmit, onCancel }) => {
   };
 
   return (
-    <div className="mt-2 rounded-lg border bg-white p-4 shadow-sm">
+    <div className="mt-2 rounded-lg border bg-white dark:bg-gray-800 dark:border-gray-700 p-4 shadow-sm">
       <h3 className="mb-3 text-base font-medium">
         {t('feedback.reason_title')}
       </h3>
@@ -49,8 +49,8 @@ const FeedbackForm: React.FC<Props> = ({ onSubmit, onCancel }) => {
             onClick={() => handleReasonChange(reason)}
             className={`rounded-full border px-3 py-1 text-sm ${
               selectedReasons.includes(reason)
-                ? 'border-blue-500 bg-blue-100 text-blue-700'
-                : 'border-gray-300 bg-white text-gray-700'
+                ? 'border-blue-500 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300'
+                : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300'
             }`}>
             {reason}
           </button>
@@ -58,7 +58,7 @@ const FeedbackForm: React.FC<Props> = ({ onSubmit, onCancel }) => {
       </div>
       {error && <p className="mb-2 text-sm text-red-500">{error}</p>}
       <textarea
-        className="mb-1 w-full rounded-md border p-2 text-sm"
+        className="mb-1 w-full rounded-md border dark:border-gray-600 dark:bg-gray-700 dark:text-white p-2 text-sm"
         placeholder={t('feedback.additional_feedback')}
         value={feedback}
         onChange={(e) => setFeedback(e.target.value)}
